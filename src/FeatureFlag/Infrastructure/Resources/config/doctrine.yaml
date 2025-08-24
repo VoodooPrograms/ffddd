@@ -1,0 +1,9 @@
+doctrine:
+    orm:
+        mappings:
+            FeatureFlag:
+                is_bundle: false
+                type: attribute
+                dir: '%kernel.project_dir%/src/FeatureFlag/Domain'
+                prefix: 'App\FeatureFlag\Domain'
+                alias: FeatureFlag

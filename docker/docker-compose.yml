@@ -1,0 +1,59 @@
+services:
+  web:
+    container_name: ffddd-web
+    #    restart: always
+    build:
+      context: .
+      dockerfile: nginx/Dockerfile
+    ports:
+      - "8000:80"
+    volumes:
+      - ..:/var/www
+      - ./nginx:/etc/nginx/conf.d
+    depends_on:
+      - app
+
+  app:
+    container_name: ffddd-app
+    build:
+      context: .
+      dockerfile: php/Dockerfile
+    volumes:
+      - ..:/var/www
+
+  db:
+    container_name: ffddd-db
+    #    restart: always
+    build:
+      context: .
+      dockerfile: db/Dockerfile
+    ports:
+      - "8001:5432"
+    environment:
+      - POSTGRES_DB=app
+      - POSTGRES_USER=user_app
+      - POSTGRES_PASSWORD=password
+    volumes:
+      - ../data/db:/var/lib/postgresql/data:rw
+
+  rabbitmq:
+    container_name: ffddd-mq
+    image: rabbitmq:3-management
+    ports:
+      - "15672:15672"
+      - "5672:5672"
+    environment:
+      RABBITMQ_DEFAULT_USER: root
+      RABBITMQ_DEFAULT_PASS: root
+  #      RABBITMQ_DEFAULT_VHOST: messages
+
+  minio:
+    image: minio/minio
+    ports:
+      - "9008:9008"
+    command: server /export --console-address ":9008"
+    environment:
+      - MINIO_ROOT_USER=admin
+      - MINIO_ROOT_PASSWORD=password
+    volumes:
+      - ../data/storage/s3:/export

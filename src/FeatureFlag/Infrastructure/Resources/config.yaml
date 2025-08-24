@@ -1,0 +1,7 @@
+imports:
+  - { resource: config/*.yaml }
+
+services:
+  _defaults:
+    autoconfigure: true
+    autowire: true

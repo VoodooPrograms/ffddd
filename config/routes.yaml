@@ -1,0 +1,13 @@
+#controllers:
+#    resource:
+#        path: ../src/Controller/
+#        namespace: App\Controller
+#    type: attribute
+
+flag:
+    resource: ../src/FeatureFlag/Presentation/Http/Controller
+    type: attribute
+
+user:
+    resource: ../src/User/Presentation/Http/Controller
+    type: attribute
